@@ -69,12 +69,15 @@ public final class Cronclux extends PluginBase {
     ) {
         return Arrays.asList(
                 new PlayerListPacket() {{
-                    this.entries = new PlayerListPacket.Entry[]{new PlayerListPacket.Entry(
+                    Entry entry = new PlayerListPacket.Entry(
                             entityUuid,
                             entityId,
                             displayName,
                             skin
-                    )};
+                    );
+                    entry.isSubClient = false;
+
+                    this.entries = new PlayerListPacket.Entry[]{entry};
                     this.type = PlayerListPacket.TYPE_ADD;
                 }},
                 new AddPlayerPacket() {{
@@ -148,7 +151,7 @@ public final class Cronclux extends PluginBase {
     public static void iterateChunks(
             @NonNull Position firstCorner,
             @NonNull Position secondCorner,
-            @NonNull Consumer<@Nullable FullChunk> consumer
+            @NonNull Consumer<FullChunk> consumer
     ) {
         for (int x = firstCorner.getChunkX(); x <= secondCorner.getChunkX(); x++) {
             for (int z = firstCorner.getChunkZ(); z <= secondCorner.getChunkZ(); z++) {

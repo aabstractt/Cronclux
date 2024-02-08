@@ -20,6 +20,7 @@ dependencies {
     compileOnly(libs.plorexserver.get())
     compileOnly(libs.annotations.get())
     compileOnly(libs.mongodb.get())
+    //implementation(libs.mot.get())
     compileOnly(files("lib/nukkit-MOT-SNAPSHOT.jar"))
 
     compileOnly(libs.lombok.get())

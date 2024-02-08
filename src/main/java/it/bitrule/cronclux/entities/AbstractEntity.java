@@ -109,11 +109,8 @@ public abstract class AbstractEntity {
      * @param localPlayer the local player
      */
     public void render(@NonNull LocalPlayer localPlayer) {
-        if (this.renderPredicate == null) {
-            throw new IllegalStateException("Render predicate is null");
-        }
+        if (this.renderPredicate != null && !this.renderPredicate.test(localPlayer)) return;
 
-        if (!this.renderPredicate.test(localPlayer)) return;
         if (this.viewers.stream().anyMatch(lazyLocalPlayer -> lazyLocalPlayer.getXuid().equals(localPlayer.getXuid()))) return;
 
         try {
