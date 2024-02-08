@@ -34,6 +34,14 @@ class CommonPlugin : Plugin<Project> {
         project.repositories {
             mavenCentral()
             maven {
+                name = "opencollab"
+                url = uri("https://repo.opencollab.dev/maven-releases/")
+            }
+            maven {
+                name = "repo-lanink-cn"
+                url = uri("https://repo.lanink.cn/repository/maven-public/")
+            }
+            maven {
                 name = "plorexRepository"
                 url = uri("https://maven.pkg.github.com/Plorex-Services/mvn-repo/")
                 credentials(PasswordCredentials::class)

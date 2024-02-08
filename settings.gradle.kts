@@ -1,3 +1,1 @@
-rootProject.name = "gradle-template"
-
-include("shared")
+rootProject.name = "Cronclux"

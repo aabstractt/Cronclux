@@ -6,36 +6,42 @@ plugins {
     id("java")
     id("maven-publish")
     alias(libs.plugins.shadow)
+    alias(libs.plugins.nukkitPluginYAML)
 }
 
-group = "it.bitrule.plorex"
-// TODO: Revision = Year.Month:Day.ReleaseNumber
-version = findProperty("release") as String? ?: "UNSTABLE"
+apply<ASpotlessPlugin>()
+apply<PublishPlugin>()
+apply<CommonPlugin>()
+apply(plugin = "java")
 
-subprojects {
-    version = rootProject.version
+dependencies {
+    compileOnly(libs.commandapiNukkit.get())
+    compileOnly(libs.plorexshared.get())
+    compileOnly(libs.plorexserver.get())
+    compileOnly(libs.annotations.get())
+    compileOnly(libs.mongodb.get())
+    compileOnly(files("lib/nukkit-MOT-SNAPSHOT.jar"))
 
-    apply<ASpotlessPlugin>()
-    apply<PublishPlugin>()
-    apply<CommonPlugin>()
-    apply(plugin = "java")
+    compileOnly(libs.lombok.get())
+    annotationProcessor(libs.lombok.get())
 
-    repositories {
-        mavenLocal()
-        maven("https://repo.unnamed.team/repository/unnamed-public/")
+    testCompileOnly(libs.lombok.get())
+    testAnnotationProcessor(libs.lombok.get())
+}
+
+tasks {
+    named("build") {
+        dependsOn(named("spotlessApply"))
     }
+}
 
-    dependencies {
-        implementation(rootProject.libs.annotations.get())
-        implementation(rootProject.libs.lombok.get())
-        implementation("team.unnamed:inject:2.0.0")
+nukkit {
+    main = "it.bitrule.cronclux.Cronclux"
+    api = listOf("1.0.0")
+    version = "${project.version}"
+    authors = listOf("bitrule")
+    description = "${findProperty("plugin-description")}"
+    name = "${findProperty("plugin-name")}"
 
-        annotationProcessor(rootProject.libs.lombok.get())
-    }
-
-    tasks {
-        named("build") {
-            dependsOn(named("spotlessApply"))
-        }
-    }
+    softDepend = listOf("Cyrus")
 }
