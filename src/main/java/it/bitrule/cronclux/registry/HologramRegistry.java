@@ -83,7 +83,7 @@ public final class HologramRegistry {
             ConfigSection lineSection = linesSection.getSection(lineId);
             if (lineSection == null) continue;
 
-            hologram.addLine(HologramTextRegistry.getInstance().parseTextLine(lineSection));
+            hologram.insertLine(HologramTextRegistry.getInstance().parseTextLine(lineSection));
         }
 
         hologram.setRenderDistance(50);

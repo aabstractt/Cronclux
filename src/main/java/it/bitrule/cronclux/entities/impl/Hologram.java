@@ -26,7 +26,7 @@ public final class Hologram extends AbstractEntity {
     /**
      * The lines of the hologram
      */
-    private final @NonNull Set<HologramTextLine> hologramLines = ConcurrentHashMap.newKeySet();
+    private final @NonNull Set<HologramTextLine> hologramTextLines = ConcurrentHashMap.newKeySet();
     /**
      * The tracked lines of the hologram
      */
@@ -49,22 +49,12 @@ public final class Hologram extends AbstractEntity {
      * Add a line to the hologram
      * @param hologramTextLine the line
      */
-    public void addLine(@NonNull HologramTextLine hologramTextLine) {
-        this.hologramLines.add(hologramTextLine);
+    public void insertLine(@NonNull HologramTextLine hologramTextLine) {
+        this.hologramTextLines.add(hologramTextLine);
 
-        if (hologramTextLine instanceof UpdatableTextLineImpl) {
-            this.trackedLines.add((UpdatableTextLineImpl) hologramTextLine);
-        }
-    }
+        if (!(hologramTextLine instanceof UpdatableTextLineImpl)) return;
 
-    /**
-     * Add lines to the hologram
-     * @param hologramTextLines the lines
-     */
-    public void addLines(@NonNull HologramTextLine... hologramTextLines) {
-        for (HologramTextLine hologramTextLine : hologramTextLines) {
-            this.addLine(hologramTextLine);
-        }
+        this.trackedLines.add((UpdatableTextLineImpl) hologramTextLine);
     }
 
     /**
@@ -75,7 +65,7 @@ public final class Hologram extends AbstractEntity {
      */
     @Override
     protected void postRender(@NonNull LocalPlayer localPlayer) {
-        for (HologramTextLine hologramTextLine : this.hologramLines) {
+        for (HologramTextLine hologramTextLine : this.hologramTextLines) {
             hologramTextLine.render(this.location.clone(), localPlayer);
         }
     }
@@ -88,7 +78,7 @@ public final class Hologram extends AbstractEntity {
      */
     @Override
     protected void afterRender(@NonNull LocalPlayer localPlayer) {
-        for (HologramTextLine hologramTextLine : this.hologramLines) {
+        for (HologramTextLine hologramTextLine : this.hologramTextLines) {
             hologramTextLine.afterRender(localPlayer);
         }
     }
@@ -101,7 +91,7 @@ public final class Hologram extends AbstractEntity {
      */
     @Override
     protected void postUnrender(@NonNull LocalPlayer localPlayer) {
-        for (HologramTextLine hologramTextLine : this.hologramLines) {
+        for (HologramTextLine hologramTextLine : this.hologramTextLines) {
             hologramTextLine.unrender(localPlayer);
         }
     }
@@ -111,7 +101,7 @@ public final class Hologram extends AbstractEntity {
      */
     @Override
     protected void postUnload() {
-        this.hologramLines.clear();
+        this.hologramTextLines.clear();
         this.trackedLines.clear();
     }
 
@@ -127,7 +117,7 @@ public final class Hologram extends AbstractEntity {
         this.location = target.clone();
 
         List<DataPacket> packets = new ArrayList<>();
-        for (HologramTextLine hologramTextLine : this.hologramLines) {
+        for (HologramTextLine hologramTextLine : this.hologramTextLines) {
             packets.add(hologramTextLine.move(this.location.clone()));
         }
 

@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+@Getter
 public final class Cronclux extends PluginBase {
 
     private static @Nullable Cronclux instance = null;
@@ -43,7 +44,7 @@ public final class Cronclux extends PluginBase {
         return instance;
     }
 
-    @Getter private final @NonNull ObjectCache<String, LocalPlayer> localPlayerObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<String, LocalPlayer> localPlayerObjectCache = new LocalConcurrentObjectCache<>();
 
     @Override
     public void onEnable() {

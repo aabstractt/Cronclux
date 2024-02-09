@@ -21,7 +21,7 @@ dependencies {
     compileOnly(libs.annotations.get())
     compileOnly(libs.mongodb.get())
     //implementation(libs.mot.get())
-    compileOnly(files("lib/nukkit-MOT-SNAPSHOT.jar"))
+    compileOnly(files("lib/Nukkit-MOT-SNAPSHOT.jar"))
 
     compileOnly(libs.lombok.get())
     annotationProcessor(libs.lombok.get())
