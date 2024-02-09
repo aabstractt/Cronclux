@@ -13,6 +13,8 @@ public final class PlayerQuitListener implements Listener {
     public void onPlayerQuitEvent(@NonNull PlayerQuitEvent ev) {
         Player player = ev.getPlayer();
 
-        Cronclux.getInstance().getLocalPlayerObjectCache().remove(player.getLoginChainData().getXUID());
+        Cronclux.getInstance()
+                .getLocalPlayerObjectCache()
+                .remove(player.getLoginChainData().getXUID());
     }
 }

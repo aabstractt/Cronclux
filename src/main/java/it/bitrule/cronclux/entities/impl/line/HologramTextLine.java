@@ -102,7 +102,6 @@ public abstract class HologramTextLine {
      * @param localPlayer The player to un-render the hologram from.
      */
     public void unrender(@NonNull LocalPlayer localPlayer) {
-        System.out.println("Unrendering!");
         localPlayer.addPacket(new RemoveEntityPacket() {{
             this.eid = HologramTextLine.this.entityId;
         }});

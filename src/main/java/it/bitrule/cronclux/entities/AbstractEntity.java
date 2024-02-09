@@ -4,7 +4,6 @@ import cn.nukkit.Player;
 import cn.nukkit.entity.Entity;
 import cn.nukkit.level.Location;
 import cn.nukkit.network.protocol.MovePlayerPacket;
-import com.google.common.collect.Sets;
 import it.bitrule.cronclux.Cronclux;
 import it.bitrule.cronclux.player.LocalPlayer;
 import lombok.Data;
@@ -12,9 +11,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Predicate;
 
 @RequiredArgsConstructor @Data
@@ -49,12 +46,10 @@ public abstract class AbstractEntity {
      * Entity is visible to the player
      */
     protected boolean visible = false;
-
     /**
      * The viewers of the entity
      */
-    protected final @NonNull Set<LocalPlayer> viewers = Sets.newConcurrentHashSet();
-
+    protected final @NonNull Set<LocalPlayer> viewers = new HashSet<>();
 
     /**
      * Move the entity to the target location
@@ -215,27 +210,21 @@ public abstract class AbstractEntity {
      * If not, un-render it because is outside bounding box
      * @return amount of players removed
      */
-    public int hideForAllOutside() {
-        int count = 0;
-
-        for (LocalPlayer localPlayer : this.getViewers()) {
+    public synchronized int hideForAllOutside() {
+        Set<LocalPlayer> outsiders = new HashSet<>();
+        for (LocalPlayer localPlayer : this.viewers) {
             if (this.canRenderFor(localPlayer)) continue;
 
-            try {
-                this.unrender(localPlayer);
-            } catch (Exception e) {
-                Cronclux.getInstance().getLogger().warning(String.format(
-                        "Error while un-rendering %s for %s [%s]",
-                        this.getSavableId(),
-                        localPlayer.getName(),
-                        this.getLocation().getLevel().getName()
-                ), e);
-            } finally {
-                count++;
-            }
+            outsiders.add(localPlayer);
         }
 
-        return count;
+        try {
+            outsiders.forEach(this::unrender);
+
+            return outsiders.size();
+        } finally {
+            outsiders.clear();
+        }
     }
 
     /**
