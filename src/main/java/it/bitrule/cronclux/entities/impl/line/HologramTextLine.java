@@ -183,6 +183,8 @@ public abstract class HologramTextLine {
         entityMetadata.put(new FloatEntityData(Entity.DATA_SCALE, 0.01f));
         entityMetadata.put(new FloatEntityData(Entity.DATA_BOUNDING_BOX_HEIGHT, 0.01f));
         entityMetadata.put(new FloatEntityData(Entity.DATA_BOUNDING_BOX_WIDTH, 0.01f));
+        entityMetadata.putBoolean(Entity.DATA_FLAG_CAN_SHOW_NAMETAG, true);
+        entityMetadata.putBoolean(Entity.DATA_ALWAYS_SHOW_NAMETAG, true);
 
         return entityMetadata;
     }

@@ -57,6 +57,10 @@ public final class Hologram extends AbstractEntity {
         this.trackedLines.add((UpdatableTextLineImpl) hologramTextLine);
     }
 
+    public void addLine(@NonNull HologramTextLine hologramTextLine) {
+        this.insertLine(hologramTextLine);
+    }
+
     /**
      * This is called after adding the player to the viewers
      * Usually used to send the packets of the entity
