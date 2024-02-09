@@ -1,0 +1,77 @@
+import it.bitrule.plorex.script.ASpotlessPlugin
+import it.bitrule.plorex.script.CommonPlugin
+import it.bitrule.plorex.script.PublishPlugin
+
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'idea'
+    alias(libs.plugins.shadow)
+    alias(libs.plugins.nukkitPluginYAML)
+}
+
+apply plugin: ASpotlessPlugin
+apply plugin: PublishPlugin
+apply plugin: CommonPlugin
+apply plugin: 'java'
+apply plugin: 'com.github.johnrengelman.shadow'
+apply plugin: 'net.minecrell.plugin-yml.nukkit'
+
+//Automatically download dependencies source code
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = false
+    }
+}
+
+repositories {
+    mavenLocal()
+}
+
+dependencies {
+    compileOnly libs.commandapiNukkit.get()
+    compileOnly libs.plorexshared.get()
+    compileOnly libs.plorexserver.get()
+    compileOnly libs.annotations.get()
+    compileOnly libs.mongodb.get()
+    compileOnly libs.mot.get()
+//    compileOnly(files("lib/nukkit-MOT-SNAPSHOT.jar"))
+
+    compileOnly libs.lombok.get()
+    annotationProcessor libs.lombok.get()
+
+    testCompileOnly libs.lombok.get()
+    testAnnotationProcessor libs.lombok.get()
+}
+
+tasks {
+    build {
+        dependsOn(spotlessApply)
+        dependsOn(shadowJar)
+    }
+
+    compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xpkginfo:always")
+    }
+}
+
+tasks.withType(AbstractCopyTask).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+java {
+    withSourcesJar()
+}
+
+nukkit {
+    main = "it.bitrule.cronclux.Cronclux"
+    api = ["1.0.0"]
+    version = "${project.version}"
+    authors = ["bitrule"]
+    description = "${findProperty("plugin-description")}"
+    name = "${findProperty("plugin-name")}"
+
+    softDepend = ["Cyrus"]
+}
