@@ -17,6 +17,7 @@ import com.google.common.collect.ImmutableMap;
 import it.bitrule.cronclux.listener.PlayerJoinListener;
 import it.bitrule.cronclux.listener.PlayerQuitListener;
 import it.bitrule.cronclux.player.LocalPlayer;
+import it.bitrule.cronclux.registry.EntityRegistry;
 import it.bitrule.cronclux.registry.HologramRegistry;
 import it.bitrule.plorex.server.scheduler.LocalScheduler;
 import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
@@ -51,7 +52,10 @@ public final class Cronclux extends PluginBase {
         instance = this;
 
         LocalScheduler.getInstance().schedule(
-                () -> HologramRegistry.getInstance().tick(),
+                () -> {
+                    HologramRegistry.getInstance().tick();
+                    EntityRegistry.getInstance().tick();
+                },
                 1
         );
 
