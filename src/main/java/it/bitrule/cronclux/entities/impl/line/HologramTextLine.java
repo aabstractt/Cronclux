@@ -52,8 +52,8 @@ public abstract class HologramTextLine {
      * @param localPlayer the player to get the text for.
      * @return the text for the hologram line.
      */
-    protected @NonNull String getTextFor(@NonNull LocalPlayer localPlayer) {
-        return this.textProvider.provide(localPlayer, this.getEntityId());
+    protected @NonNull String getTextFor(@NonNull LocalPlayer localPlayer, long entityId) {
+        return this.textProvider.provide(localPlayer, entityId);
     }
 
     /**
@@ -61,7 +61,7 @@ public abstract class HologramTextLine {
      * @param location the location
      * @param localPlayer the player to render the hologram to.
      */
-    public void render(@NonNull Location location, @NonNull LocalPlayer localPlayer) {
+    public void render(@NonNull Location location, @NonNull LocalPlayer localPlayer, long entityId) {
         Skin skin = new Skin();
         skin.setSkinData(Hologram.SKIN_DATA);
         skin.generateSkinId(this.savableId.toString() + this.entityId);
@@ -70,8 +70,8 @@ public abstract class HologramTextLine {
                 this.entityId,
                 this.savableId,
                 location.add(0, this.lineSpacing * this.height, 0),
-                this.getTextFor(localPlayer),
-                this.createEntityMetadata(localPlayer),
+                this.getTextFor(localPlayer, entityId),
+                this.createEntityMetadata(localPlayer, entityId),
                 skin,
                 Item.AIR_ITEM
         ));
@@ -133,9 +133,9 @@ public abstract class HologramTextLine {
      * @param localPlayer the player to create the entity metadata for.
      * @return the entity metadata for the hologram line.
      */
-    protected @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer localPlayer) {
+    protected @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer localPlayer, long entityId) {
         EntityMetadata entityMetadata = defaultDataProperties();
-        entityMetadata.putString(Entity.DATA_NAMETAG, this.getTextFor(localPlayer));
+        entityMetadata.putString(Entity.DATA_NAMETAG, this.getTextFor(localPlayer, entityId));
 
         return entityMetadata;
     }

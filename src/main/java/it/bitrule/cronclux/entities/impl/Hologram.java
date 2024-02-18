@@ -19,6 +19,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Hologram extends AbstractEntity {
 
     /**
+     * The line spacing of the hologram
+     */
+    public final static double LINE_SPACING = 0.30;
+
+    /**
      * The skin data of the hologram
      */
     public final static SerializedImage SKIN_DATA = SerializedImage.fromLegacy(new byte[8192]);
@@ -70,7 +75,7 @@ public final class Hologram extends AbstractEntity {
     @Override
     protected void postRender(@NonNull LocalPlayer localPlayer) {
         for (HologramTextLine hologramTextLine : this.hologramTextLines) {
-            hologramTextLine.render(this.location.clone(), localPlayer);
+            hologramTextLine.render(this.location.clone(), localPlayer, this.entityId);
         }
     }
 
