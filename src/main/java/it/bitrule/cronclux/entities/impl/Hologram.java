@@ -119,6 +119,12 @@ public final class Hologram extends AbstractEntity {
             throw new IllegalArgumentException("Target location is not valid");
         }
 
+        double diffX = target.x - this.location.x;
+        double diffY = target.y - this.location.y;
+        double diffZ = target.z - this.location.z;
+
+        if (diffX == 0.0 && diffY == 0.0 && diffZ == 0.0) return;
+
         this.location = target.clone();
 
         List<DataPacket> packets = new ArrayList<>();

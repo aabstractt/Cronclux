@@ -167,7 +167,9 @@ public abstract class AbstractEntity {
      * Unload the entity
      */
     public void unload() {
-        for (LocalPlayer localPlayer : this.viewers) {
+        Set<LocalPlayer> viewersCopy = new HashSet<>(this.viewers);
+
+        for (LocalPlayer localPlayer : viewersCopy) {
             this.unrender(localPlayer);
         }
 
