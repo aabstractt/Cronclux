@@ -52,10 +52,10 @@ public final class LocalPlayer {
      * @param entityMetadata the entity metadata
      * @param force if the update should be forced
      */
-    public static void syncMetadata(@NonNull LocalPlayer localPlayer, @NonNull EntityMetadata entityMetadata, long entityId, boolean force) {
+    public static void syncMetadata(@NonNull LocalPlayer localPlayer, @NonNull EntityMetadata entityMetadata, long entityId, boolean force, boolean send) {
         boolean requireUpdate = false;
 
-//        if (abstractEntity.invisible != dataProperties.getDataFlag(Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE)) {
+//        if (abstractEntity.invisible != entityMetadata.getDataFlag(Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE)) {
 //            dataProperties.setDataFlag(Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE, abstractEntity.invisible);
 //
 //            requireUpdate = true;
@@ -68,6 +68,9 @@ public final class LocalPlayer {
         entityDataPacket.metadata = entityMetadata;
 
         localPlayer.addPacket(entityDataPacket);
+
+        if (!send) return;
+
         localPlayer.flushQueue();
     }
 }

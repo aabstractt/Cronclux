@@ -37,7 +37,7 @@ public final class UpdatableTextLineImpl extends HologramTextLine {
      */
     public synchronized void refresh(@NonNull Hologram hologram) {
         for (LocalPlayer viewer : this.viewers) {
-            LocalPlayer.syncMetadata(viewer, this.createEntityMetadata(viewer, hologram.getEntityId()), this.entityId, true);
+            LocalPlayer.syncMetadata(viewer, this.createEntityMetadata(viewer, hologram.getEntityId()), this.entityId, true, true);
         }
 
         this.lastRefreshTimestamp = System.currentTimeMillis();
