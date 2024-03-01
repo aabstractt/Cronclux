@@ -5,6 +5,7 @@ import cn.nukkit.entity.data.EntityMetadata;
 import cn.nukkit.level.Location;
 import cn.nukkit.utils.ConfigSection;
 import it.bitrule.cronclux.player.LocalPlayer;
+import it.bitrule.cronclux.registry.EntityRegistry;
 import lombok.NonNull;
 import lombok.Setter;
 
@@ -18,6 +19,11 @@ public final class HumanEntity extends LivingEntity {
      * The hologram of the entity
      */
     private @Nullable Hologram hologram;
+
+    /**
+     * If the entity is invisible
+     */
+    private boolean invisible = false;
 
     /**
      * The constructor of the entity
@@ -44,6 +50,8 @@ public final class HumanEntity extends LivingEntity {
     public @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer player) {
         EntityMetadata entityMetadata = new EntityMetadata();
         entityMetadata.putString(Entity.DATA_NAMETAG, "");
+
+        EntityRegistry.setDataFlag(entityMetadata, Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE, this.invisible);
 
         return entityMetadata;
     }

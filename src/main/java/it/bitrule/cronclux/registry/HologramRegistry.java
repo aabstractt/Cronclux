@@ -4,8 +4,8 @@ import cn.nukkit.entity.Entity;
 import cn.nukkit.utils.ConfigSection;
 import it.bitrule.cronclux.Cronclux;
 import it.bitrule.cronclux.entities.impl.Hologram;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -19,7 +19,7 @@ public final class HologramRegistry {
     /**
      * The hologram object cache
      */
-    private final @NonNull ObjectCache<UUID, Hologram> hologramObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<UUID, Hologram> hologramObjectCache = new ConcurrentObjectCache<>();
 
     /**
      * Start the hologram controller

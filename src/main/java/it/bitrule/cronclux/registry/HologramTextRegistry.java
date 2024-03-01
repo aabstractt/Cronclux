@@ -4,8 +4,8 @@ import cn.nukkit.utils.ConfigSection;
 import it.bitrule.cronclux.entities.impl.line.HologramTextLine;
 import it.bitrule.cronclux.entities.impl.line.provider.StaticTextProvider;
 import it.bitrule.cronclux.entities.impl.line.provider.TextProvider;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -14,7 +14,7 @@ public final class HologramTextRegistry {
 
     @Getter private final static @NonNull HologramTextRegistry instance = new HologramTextRegistry();
 
-    private final @Nullable ObjectCache<String, Class<? extends TextProvider>> textProviders = new LocalConcurrentObjectCache<>();
+    private final @Nullable ObjectCache<String, Class<? extends TextProvider>> textProviders = new ConcurrentObjectCache<>();
 
     public void start() {
         if (this.textProviders == null) {

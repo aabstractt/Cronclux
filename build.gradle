@@ -31,8 +31,8 @@ repositories {
 
 dependencies {
     compileOnly libs.commandapiNukkit.get()
-    compileOnly libs.plorexshared.get()
-    compileOnly libs.plorexserver.get()
+    compileOnly libs.stray.common.get()
+    compileOnly libs.stray.server.get()
     compileOnly libs.annotations.get()
     compileOnly libs.mongodb.get()
     compileOnly libs.mot.get()

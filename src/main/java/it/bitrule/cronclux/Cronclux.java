@@ -19,9 +19,9 @@ import it.bitrule.cronclux.listener.PlayerQuitListener;
 import it.bitrule.cronclux.player.LocalPlayer;
 import it.bitrule.cronclux.registry.EntityRegistry;
 import it.bitrule.cronclux.registry.HologramRegistry;
-import it.bitrule.plorex.server.scheduler.LocalScheduler;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.scheduler.TaskScheduler;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -45,13 +45,13 @@ public final class Cronclux extends PluginBase {
         return instance;
     }
 
-    private final @NonNull ObjectCache<String, LocalPlayer> localPlayerObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<String, LocalPlayer> localPlayerObjectCache = new ConcurrentObjectCache<>();
 
     @Override
     public void onEnable() {
         instance = this;
 
-        LocalScheduler.getInstance().schedule(
+        TaskScheduler.getInstance().repeating(
                 () -> {
                     HologramRegistry.getInstance().tick();
                     EntityRegistry.getInstance().tick();

@@ -5,8 +5,8 @@ import cn.nukkit.entity.data.ByteEntityData;
 import cn.nukkit.entity.data.EntityMetadata;
 import cn.nukkit.entity.data.LongEntityData;
 import it.bitrule.cronclux.entities.impl.LivingEntity;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,7 +20,7 @@ public final class EntityRegistry {
     /**
      * The hologram object cache
      */
-    private final @NonNull ObjectCache<UUID, LivingEntity> livingEntityObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<UUID, LivingEntity> livingEntityObjectCache = new ConcurrentObjectCache<>();
 
     /**
      * Add an active livingEntity

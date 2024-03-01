@@ -235,7 +235,7 @@ public abstract class AbstractEntity {
     public void tick() {
         int count = this.hideForAllOutside();
         if (count > 0) {
-            Cronclux.getInstance().getLogger().info(String.format(
+            Cronclux.getInstance().getLogger().debug(String.format(
                     "Removed %d entities from %s [%s]",
                     count,
                     this.getSavableId(),

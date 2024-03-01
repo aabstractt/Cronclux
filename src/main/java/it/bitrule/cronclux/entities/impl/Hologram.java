@@ -99,9 +99,7 @@ public final class Hologram extends AbstractEntity {
         if (this.entityIdMounting == -1 || this.hologramTextLines.size() > 1) return;
 
         Entity source = this.location.getLevel().getEntity(this.entityIdMounting);
-        if (!(source instanceof Player) || !((Player) source).isOnline()) {
-            throw new IllegalStateException("Source player is not online");
-        }
+        if (!(source instanceof Player) || !((Player) source).isOnline()) return;
 
         SetEntityLinkPacket packet = new SetEntityLinkPacket();
         packet.vehicleUniqueId = this.entityIdMounting;
