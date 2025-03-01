@@ -35,8 +35,8 @@ dependencies {
     compileOnly libs.stray.server.get()
     compileOnly libs.annotations.get()
     compileOnly libs.mongodb.get()
-    compileOnly libs.mot.get()
-//    compileOnly(files("lib/nukkit-MOT-SNAPSHOT.jar"))
+
+    compileOnly files("lib/powernukkitx.jar")
 
     compileOnly libs.lombok.get()
     annotationProcessor libs.lombok.get()

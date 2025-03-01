@@ -1,7 +1,7 @@
 package it.bitrule.cronclux.entities.impl;
 
 import cn.nukkit.entity.Entity;
-import cn.nukkit.entity.data.EntityMetadata;
+import cn.nukkit.entity.data.EntityDataMap;
 import cn.nukkit.entity.data.Skin;
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Location;
@@ -14,8 +14,8 @@ import it.bitrule.cronclux.player.LocalPlayer;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.UUID;
 
 @Getter @Setter
@@ -63,7 +63,7 @@ public abstract class LivingEntity extends AbstractEntity {
      * @param localPlayer the local player
      * @return the entity metadata
      */
-    public abstract @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer localPlayer);
+    public abstract @NonNull EntityDataMap createEntityMetadata(@NonNull LocalPlayer localPlayer);
 
     /**
      * Set the skin of the entity
@@ -99,16 +99,16 @@ public abstract class LivingEntity extends AbstractEntity {
 
         this.syncProperties();
 
-        EntityMetadata entityMetadata = this.createEntityMetadata(localPlayer);
+        EntityDataMap entityDataMap = this.createEntityMetadata(localPlayer);
 
         localPlayer.addPackets(Cronclux.createSpawnablePackets(
                 this.entityId,
                 this.savableId,
                 this.location,
                 this.savableId.toString().substring(0, 16) + this.entityId,
-                entityMetadata,
+                entityDataMap,
                 this.skin,
-                this.handItem != null ? this.handItem : Item.AIR_ITEM
+                this.handItem != null ? this.handItem : Item.AIR
         ));
     }
 
@@ -145,7 +145,7 @@ public abstract class LivingEntity extends AbstractEntity {
 
     public static @NonNull LivingEntity of(@NonNull String type, @NonNull Location location) {
         return switch (type) {
-            case "human" -> new HumanEntity(UUID.randomUUID(), Entity.entityCount++, location);
+            case "human" -> new HumanEntity(UUID.randomUUID(), Entity.entityCount.getAndIncrement(), location);
             default -> throw new IllegalArgumentException("Unknown entity type: " + type);
         };
     }

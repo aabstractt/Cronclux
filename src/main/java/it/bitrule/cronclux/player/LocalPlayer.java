@@ -2,7 +2,7 @@ package it.bitrule.cronclux.player;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.entity.data.EntityMetadata;
+import cn.nukkit.entity.data.EntityDataMap;
 import cn.nukkit.network.protocol.DataPacket;
 import cn.nukkit.network.protocol.SetEntityDataPacket;
 import lombok.*;
@@ -36,11 +36,9 @@ public final class LocalPlayer {
         this.toNukkitPlayer()
                 .filter(Player::isOnline)
                 .ifPresent(player -> {
-                    Server.getInstance().batchPackets(
-                            new Player[]{player},
-                            this.pendingPackets.toArray(DataPacket[]::new),
-                            false
-                    );
+                    for (DataPacket packet : this.pendingPackets) {
+                        player.dataPacket(packet);
+                    }
 
                     this.pendingPackets.clear();
                 });
@@ -49,10 +47,10 @@ public final class LocalPlayer {
     /**
      * Update the entity metadata
      * @param entityId the entity id
-     * @param entityMetadata the entity metadata
+     * @param entityDataMap the entity data map
      * @param force if the update should be forced
      */
-    public static void syncMetadata(@NonNull LocalPlayer localPlayer, @NonNull EntityMetadata entityMetadata, long entityId, boolean force, boolean send) {
+    public static void syncMetadata(@NonNull LocalPlayer localPlayer, @NonNull EntityDataMap entityDataMap, long entityId, boolean force, boolean send) {
         boolean requireUpdate = false;
 
 //        if (abstractEntity.invisible != entityMetadata.getDataFlag(Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE)) {
@@ -65,7 +63,7 @@ public final class LocalPlayer {
 
         SetEntityDataPacket entityDataPacket = new SetEntityDataPacket();
         entityDataPacket.eid = entityId;
-        entityDataPacket.metadata = entityMetadata;
+        entityDataPacket.entityData = entityDataMap;
 
         localPlayer.addPacket(entityDataPacket);
 

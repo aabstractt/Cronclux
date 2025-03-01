@@ -2,12 +2,12 @@ package it.bitrule.cronclux.entities.impl;
 
 import cn.nukkit.Player;
 import cn.nukkit.entity.Entity;
-import cn.nukkit.entity.data.EntityMetadata;
-import cn.nukkit.entity.data.Vector3fEntityData;
+import cn.nukkit.entity.data.EntityDataMap;
 import cn.nukkit.level.Location;
 import cn.nukkit.math.Vector3f;
 import cn.nukkit.network.protocol.DataPacket;
 import cn.nukkit.network.protocol.SetEntityLinkPacket;
+import cn.nukkit.network.protocol.types.EntityLink;
 import cn.nukkit.utils.SerializedImage;
 import it.bitrule.cronclux.entities.AbstractEntity;
 import it.bitrule.cronclux.entities.impl.line.HologramTextLine;
@@ -56,7 +56,7 @@ public final class Hologram extends AbstractEntity {
      * @return the hologram
      */
     public static @NonNull Hologram create(@NonNull Location location) {
-        return new Hologram(UUID.randomUUID(), Entity.entityCount++, location);
+        return new Hologram(UUID.randomUUID(), Entity.entityCount.getAndIncrement(), location);
     }
 
     /**
@@ -103,7 +103,7 @@ public final class Hologram extends AbstractEntity {
 
         SetEntityLinkPacket packet = new SetEntityLinkPacket();
         packet.vehicleUniqueId = this.entityIdMounting;
-        packet.type = SetEntityLinkPacket.TYPE_RIDE;
+        packet.type = EntityLink.Type.RIDER;
         packet.immediate = 1;
 
         for (HologramTextLine hologramTextLine : this.hologramTextLines) {
@@ -112,10 +112,10 @@ public final class Hologram extends AbstractEntity {
 
         localPlayer.addPacket(packet);
 
-        EntityMetadata entityMetadata = HologramTextLine.defaultDataProperties();
-        entityMetadata.put(new Vector3fEntityData(Entity.DATA_RIDER_SEAT_POSITION, new Vector3f(0, source.getEyeHeight() + 0.15f)));
+        EntityDataMap entityDataMap = HologramTextLine.defaultDataProperties();
+        entityDataMap.put(Entity.SEAT_OFFSET, new Vector3f(0, source.getEyeHeight() + 0.15f));
 
-        LocalPlayer.syncMetadata(localPlayer, entityMetadata, packet.riderUniqueId, true, false);
+        LocalPlayer.syncMetadata(localPlayer, entityDataMap, packet.riderUniqueId, true, false);
     }
 
     /**

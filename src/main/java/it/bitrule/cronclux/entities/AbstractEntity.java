@@ -70,7 +70,7 @@ public abstract class AbstractEntity {
         packet.headYaw = (float) target.getYaw();
         packet.pitch = (float) target.getPitch();
         packet.mode = MovePlayerPacket.MODE_NORMAL;
-        packet.onGround = target.getLevelBlock().getId() != 0;
+        packet.onGround = !target.getLevelBlock().isAir();
         packet.ridingEid = 0;
         packet.frame = 0;
 

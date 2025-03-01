@@ -1,19 +1,18 @@
 package it.bitrule.cronclux;
 
 import cn.nukkit.Server;
-import cn.nukkit.entity.data.EntityMetadata;
+import cn.nukkit.entity.data.EntityDataMap;
 import cn.nukkit.entity.data.Skin;
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Level;
 import cn.nukkit.level.Location;
 import cn.nukkit.level.Position;
-import cn.nukkit.level.format.FullChunk;
+import cn.nukkit.level.format.IChunk;
 import cn.nukkit.network.protocol.AddPlayerPacket;
 import cn.nukkit.network.protocol.DataPacket;
 import cn.nukkit.network.protocol.PlayerListPacket;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.ConfigSection;
-import com.google.common.collect.ImmutableMap;
 import it.bitrule.cronclux.listener.PlayerJoinListener;
 import it.bitrule.cronclux.listener.PlayerQuitListener;
 import it.bitrule.cronclux.player.LocalPlayer;
@@ -68,7 +67,7 @@ public final class Cronclux extends PluginBase {
             @NonNull UUID entityUuid,
             @NonNull Location location,
             @NonNull String displayName,
-            @NonNull EntityMetadata entityMetadata,
+            @NonNull EntityDataMap entityDataMap,
             @NonNull Skin skin,
             @NonNull Item itemInHand
     ) {
@@ -80,7 +79,6 @@ public final class Cronclux extends PluginBase {
                             displayName,
                             skin
                     );
-                    entry.isSubClient = false;
 
                     this.entries = new PlayerListPacket.Entry[]{entry};
                     this.type = PlayerListPacket.TYPE_ADD;
@@ -99,7 +97,7 @@ public final class Cronclux extends PluginBase {
                     this.yaw = (float) location.yaw;
                     this.pitch = (float) location.pitch;
                     this.item = itemInHand;
-                    this.metadata = entityMetadata;
+                    this.entityData = entityDataMap;
                 }},
                 new PlayerListPacket() {{
                     this.entries = new PlayerListPacket.Entry[]{new PlayerListPacket.Entry(
@@ -143,20 +141,19 @@ public final class Cronclux extends PluginBase {
     }
 
     public static @NonNull Map<String, Object> writeLocation(@NonNull Location location) {
-        return ImmutableMap.<String, Object>builder()
-                .put("world", location.getLevel().getFolderName())
-                .put("x", location.x)
-                .put("y", location.y)
-                .put("z", location.z)
-                .put("yaw", location.yaw)
-                .put("pitch", location.pitch)
-                .build();
+        return Map.of("world", location.getLevel().getFolderName(),
+                "x", location.x,
+                "y", location.y,
+                "z", location.z,
+                "yaw", location.yaw,
+                "pitch", location.pitch
+        );
     }
 
     public static void iterateChunks(
             @NonNull Position firstCorner,
             @NonNull Position secondCorner,
-            @NonNull Consumer<FullChunk> consumer
+            @NonNull Consumer<IChunk> consumer
     ) {
         for (int x = firstCorner.getChunkX(); x <= secondCorner.getChunkX(); x++) {
             for (int z = firstCorner.getChunkZ(); z <= secondCorner.getChunkZ(); z++) {

@@ -1,9 +1,8 @@
 package it.bitrule.cronclux.entities.impl.line;
 
 import cn.nukkit.entity.Entity;
-import cn.nukkit.entity.data.EntityMetadata;
-import cn.nukkit.entity.data.FloatEntityData;
-import cn.nukkit.entity.data.LongEntityData;
+import cn.nukkit.entity.data.EntityDataMap;
+import cn.nukkit.entity.data.EntityFlag;
 import cn.nukkit.entity.data.Skin;
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Location;
@@ -73,7 +72,7 @@ public abstract class HologramTextLine {
                 this.getTextFor(localPlayer, entityId),
                 this.createEntityMetadata(localPlayer, entityId),
                 skin,
-                Item.AIR_ITEM
+                Item.AIR
         ));
     }
 
@@ -121,7 +120,7 @@ public abstract class HologramTextLine {
         packet.headYaw = (float) location.getYaw();
         packet.pitch = (float) location.getPitch();
         packet.mode = MovePlayerPacket.MODE_NORMAL;
-        packet.onGround = location.getLevelBlock().getId() != 0;
+        packet.onGround = !location.getLevelBlock().isAir();
         packet.ridingEid = 0;
         packet.frame = 0;
 
@@ -133,16 +132,16 @@ public abstract class HologramTextLine {
      * @param localPlayer the player to create the entity metadata for.
      * @return the entity metadata for the hologram line.
      */
-    protected @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer localPlayer, long entityId) {
-        EntityMetadata entityMetadata = defaultDataProperties();
-        entityMetadata.putString(Entity.DATA_NAMETAG, this.getTextFor(localPlayer, entityId));
+    protected @NonNull EntityDataMap createEntityMetadata(@NonNull LocalPlayer localPlayer, long entityId) {
+        EntityDataMap entityMetadata = defaultDataProperties();
+        entityMetadata.put(Entity.NAME, this.getTextFor(localPlayer, entityId));
 
         return entityMetadata;
     }
 
     public static @NonNull StaticTextLineImpl staticLine(@NonNull TextProvider textProvider, int height, double lineSpacing) {
         return new StaticTextLineImpl(
-                Entity.entityCount++,
+                Entity.entityCount.getAndIncrement(),
                 height,
                 lineSpacing,
                 textProvider
@@ -151,7 +150,7 @@ public abstract class HologramTextLine {
 
     public static @NonNull UpdatableTextLineImpl updatableLine(@NonNull TextProvider textProvider, int height, double lineSpacing) {
         return new UpdatableTextLineImpl(
-                Entity.entityCount++,
+                Entity.entityCount.getAndIncrement(),
                 height,
                 lineSpacing,
                 textProvider
@@ -174,17 +173,19 @@ public abstract class HologramTextLine {
         };
     }
 
-    public static @NonNull EntityMetadata defaultDataProperties() {
-        EntityMetadata entityMetadata = new EntityMetadata();
+    public static @NonNull EntityDataMap defaultDataProperties() {
+        EntityDataMap entityDataMap = new EntityDataMap();
 
-        entityMetadata.put(new LongEntityData(Entity.DATA_FLAGS, (1L << Entity.DATA_FLAG_NO_AI)));
-        entityMetadata.put(new LongEntityData(Entity.DATA_LEAD_HOLDER_EID, -1));
-        entityMetadata.put(new FloatEntityData(Entity.DATA_SCALE, 0.01f));
-        entityMetadata.put(new FloatEntityData(Entity.DATA_BOUNDING_BOX_HEIGHT, 0.01f));
-        entityMetadata.put(new FloatEntityData(Entity.DATA_BOUNDING_BOX_WIDTH, 0.01f));
-        entityMetadata.putBoolean(Entity.DATA_FLAG_CAN_SHOW_NAMETAG, true);
-        entityMetadata.putBoolean(Entity.DATA_ALWAYS_SHOW_NAMETAG, true);
+        entityDataMap.setFlag(EntityFlag.NO_AI, true);
+        entityDataMap.put(Entity.LEASH_HOLDER, -1);
 
-        return entityMetadata;
+        entityDataMap.put(Entity.SCALE, 0.01f);
+        entityDataMap.put(Entity.HEIGHT, 0.01f);
+        entityDataMap.put(Entity.WIDTH, 0.01f);
+
+        entityDataMap.setFlag(EntityFlag.CAN_SHOW_NAME, true);
+        entityDataMap.put(Entity.NAMETAG_ALWAYS_SHOW, true);
+
+        return entityDataMap;
     }
 }

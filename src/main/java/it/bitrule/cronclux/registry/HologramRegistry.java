@@ -72,7 +72,7 @@ public final class HologramRegistry {
     public @NonNull Hologram parseHologram(@NonNull ConfigSection configSection) {
         Hologram hologram = new Hologram(
                 UUID.randomUUID(),
-                Entity.entityCount++,
+                Entity.entityCount.getAndIncrement(),
                 Cronclux.parseLocation(configSection.getSection("location"))
         );
 

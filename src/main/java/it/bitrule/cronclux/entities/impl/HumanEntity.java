@@ -1,15 +1,15 @@
 package it.bitrule.cronclux.entities.impl;
 
 import cn.nukkit.entity.Entity;
-import cn.nukkit.entity.data.EntityMetadata;
+import cn.nukkit.entity.data.EntityDataMap;
+import cn.nukkit.entity.data.EntityFlag;
 import cn.nukkit.level.Location;
 import cn.nukkit.utils.ConfigSection;
 import it.bitrule.cronclux.player.LocalPlayer;
-import it.bitrule.cronclux.registry.EntityRegistry;
 import lombok.NonNull;
 import lombok.Setter;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.UUID;
 
 @Setter
@@ -47,13 +47,12 @@ public final class HumanEntity extends LivingEntity {
     }
 
     @Override
-    public @NonNull EntityMetadata createEntityMetadata(@NonNull LocalPlayer player) {
-        EntityMetadata entityMetadata = new EntityMetadata();
-        entityMetadata.putString(Entity.DATA_NAMETAG, "");
+    public @NonNull EntityDataMap createEntityMetadata(@NonNull LocalPlayer player) {
+        EntityDataMap entityDataMap = new EntityDataMap();
+        entityDataMap.put(Entity.NAME, "");
+        entityDataMap.setFlag(EntityFlag.INVISIBLE, this.invisible);
 
-        EntityRegistry.setDataFlag(entityMetadata, Entity.DATA_FLAGS, Entity.DATA_FLAG_INVISIBLE, this.invisible);
-
-        return entityMetadata;
+        return entityDataMap;
     }
 
     /**
