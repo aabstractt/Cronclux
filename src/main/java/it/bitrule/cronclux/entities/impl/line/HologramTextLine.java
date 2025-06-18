@@ -184,7 +184,7 @@ public abstract class HologramTextLine {
         entityDataMap.put(Entity.WIDTH, 0.01f);
 
         entityDataMap.setFlag(EntityFlag.CAN_SHOW_NAME, true);
-        entityDataMap.put(Entity.NAMETAG_ALWAYS_SHOW, true);
+        entityDataMap.put(Entity.NAMETAG_ALWAYS_SHOW, 1);
 
         return entityDataMap;
     }

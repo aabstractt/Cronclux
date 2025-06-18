@@ -97,8 +97,6 @@ public abstract class LivingEntity extends AbstractEntity {
             throw new IllegalStateException("Skin is null");
         }
 
-        this.syncProperties();
-
         EntityDataMap entityDataMap = this.createEntityMetadata(localPlayer);
 
         localPlayer.addPackets(Cronclux.createSpawnablePackets(

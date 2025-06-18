@@ -1,6 +1,5 @@
 package it.bitrule.cronclux.entities.impl;
 
-import cn.nukkit.entity.Entity;
 import cn.nukkit.entity.data.EntityDataMap;
 import cn.nukkit.entity.data.EntityFlag;
 import cn.nukkit.level.Location;
@@ -49,8 +48,8 @@ public final class HumanEntity extends LivingEntity {
     @Override
     public @NonNull EntityDataMap createEntityMetadata(@NonNull LocalPlayer player) {
         EntityDataMap entityDataMap = new EntityDataMap();
-        entityDataMap.put(Entity.NAME, "");
         entityDataMap.setFlag(EntityFlag.INVISIBLE, this.invisible);
+        entityDataMap.setFlag(EntityFlag.ON_FIRE, true);
 
         return entityDataMap;
     }
@@ -66,6 +65,19 @@ public final class HumanEntity extends LivingEntity {
         if (this.hologram == null) return;
 
         this.hologram.render(localPlayer);
+    }
+
+    @Override
+    public void afterRender(@NonNull LocalPlayer localPlayer) {
+        super.afterRender(localPlayer);
+
+        LocalPlayer.syncMetadata(
+                localPlayer,
+                this.createEntityMetadata(localPlayer),
+                this.entityId,
+                true,
+                false
+        );
     }
 
     /**

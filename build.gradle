@@ -67,7 +67,7 @@ java {
 
 nukkit {
     main = "it.bitrule.cronclux.Cronclux"
-    api = ["1.0.0"]
+    api = ["2.0.0"]
     version = "${project.version}"
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"

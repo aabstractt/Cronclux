@@ -41,11 +41,6 @@ public abstract class AbstractEntity {
      * The render distance of the entity
      */
     protected int renderDistance = 0;
-
-    /**
-     * Entity is visible to the player
-     */
-    protected boolean visible = false;
     /**
      * The viewers of the entity
      */
@@ -270,13 +265,5 @@ public abstract class AbstractEntity {
                                 });
                     }
                 });
-    }
-
-    public void syncProperties() {
-//        for (LocalPlayer localPlayer : this.viewers) {
-//            if (this.canRenderFor(localPlayer)) {
-//                Metadatable.syncMetadata(localPlayer, this, true, true);
-//            }
-//        }
     }
 }
