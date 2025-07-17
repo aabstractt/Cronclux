@@ -157,6 +157,8 @@ public final class Cronclux extends PluginBase {
     ) {
         for (int x = firstCorner.getChunkX(); x <= secondCorner.getChunkX(); x++) {
             for (int z = firstCorner.getChunkZ(); z <= secondCorner.getChunkZ(); z++) {
+                if (!firstCorner.getLevel().isChunkLoaded(x, z)) continue;
+
                 consumer.accept(firstCorner.getLevel().getChunk(x, z));
             }
         }
